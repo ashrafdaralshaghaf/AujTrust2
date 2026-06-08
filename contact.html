@@ -1,0 +1,617 @@
+﻿<!DOCTYPE html>
+<!--
+  CONTACT PAGE (contact.html)
+  EDIT TEXT: update script.js -> translations{}
+  EDIT LINKS: update email, phone, social in the contact details
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Auj Trust — Luxury Jewelry Consultant</title>
+  <meta name="description" content="Book a luxury jewelry consultation with Auj Trust — master jeweler and certified gemologist. Discuss brand strategy, product development, masterclass enrollment, or bespoke design." />
+  <meta name="keywords" content="contact Auj Trust, book jewelry consultation, Luxury Jewelry Consulting, Jewelry Brand Strategy, Jewelry Product Development, Jewelry Masterclass" />
+  <meta name="author" content="Auj Trust" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://www.aujtrust.com/contact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Auj Trust" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_AE" />
+  <meta property="og:url" content="https://www.aujtrust.com/contact.html" />
+  <meta property="og:title" content="Contact Auj Trust — Luxury Jewelry Consultant" />
+  <meta property="og:description" content="Book a consultation for luxury jewelry consulting, brand strategy, product development, or masterclass enrollment." />
+  <meta property="og:image" content="https://www.aujtrust.com/images/huthaifa-portrait-new.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact Auj Trust" />
+  <meta name="twitter:description" content="Book a luxury jewelry consultation with Auj Trust." />
+  <meta name="twitter:image" content="https://www.aujtrust.com/images/huthaifa-portrait-new.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Cormorant+Garamond:wght@400&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'" crossorigin="anonymous" referrerpolicy="no-referrer" /><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" /></noscript>
+  <style>
+    /* ── Quick channel buttons ── */
+    .quick-contact {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+    .qc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 26px;
+      border: 1.5px solid #c9a94d;
+      color: #c9a94d;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: inherit;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+    .qc-btn:hover { background: #c9a94d; color: #0b0b0b; transform: translateY(-2px); }
+    .qc-btn i { font-size: 1rem; }
+    .qc-whatsapp { border-color: #25d366; color: #25d366; }
+    .qc-whatsapp:hover { background: #25d366; color: #fff; }
+
+    /* ── Form badge ── */
+    .form-badge-wrap { margin-bottom: 18px; }
+    .form-badge {
+      display: inline-block;
+      background: #c9a94d;
+      color: #0b0b0b;
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      font-weight: 700;
+    }
+    /* ── CTA heading & trust line ── */
+    .form-cta-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem) !important;
+      color: var(--text) !important;
+      margin: 0 0 8px !important;
+      line-height: 1.3 !important;
+    }
+    .form-trust-line {
+      color: var(--text-muted);
+      font-size: 0.87rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .form-trust-line::before { content: '✓'; color: #c9a94d; font-weight: 700; }
+    [dir="rtl"] .form-trust-line { flex-direction: row-reverse; justify-content: flex-end; }
+
+    /* ── Required / optional labels ── */
+    .req-star { color: #c9a94d; margin-inline-start: 3px; }
+    .opt-label { color: var(--text-muted); font-size: 0.78rem; font-weight: 400; margin-inline-start: 5px; }
+
+    /* ── Form feedback ── */
+    .form-feedback {
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      border-radius: 2px;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .form-success {
+      background: rgba(201,169,77,.08);
+      border: 1px solid #c9a94d;
+      color: #c9a94d;
+    }
+    .form-success i { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+    .form-error {
+      background: rgba(192,57,43,.08);
+      border: 1px solid #c0392b;
+      color: #c0392b;
+    }
+    @keyframes successFade {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .form-success.visible { animation: successFade 0.4s ease forwards; }
+
+    /* ── Submit button ── */
+    .form-submit-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      letter-spacing: 2.5px;
+      margin-top: 6px;
+    }
+    /* ── Urgency note ── */
+    .form-urgency {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 14px;
+      opacity: 0.65;
+    }
+    .form-urgency::before { content: '— '; color: #c9a94d; }
+    .form-urgency::after  { content: ' —'; color: #c9a94d; }
+
+    /* ── Phone always LTR ── */
+    input[type="tel"] { direction: ltr; text-align: left; }
+
+    /* ── Form highlight on scroll-to ── */
+    @keyframes formPulse {
+      0%,100% { box-shadow: none; }
+      50%      { box-shadow: 0 0 0 3px #c9a94d; }
+    }
+    .form-highlight { animation: formPulse 0.8s ease 2; }
+
+    /* ── Multi-select (services / consultations / masterclass) ── */
+    .multi-select { position: relative; width: 100%; }
+    .ms-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 50px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+    }
+    .multi-select.open .ms-trigger,
+    .multi-select:focus-within .ms-trigger { border-color: var(--gold); outline: none; }
+    .ms-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+      min-height: 28px;
+      align-items: center;
+    }
+    .ms-placeholder {
+      color: var(--text-muted);
+      font-size: 16px;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+    .ms-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: #c9a94d;
+      color: #0b0b0b;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    .ms-chip-x {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+      padding: 0 2px;
+    }
+    .ms-chip-x:hover { opacity: 1; }
+    .ms-arrow {
+      color: var(--text-muted);
+      font-size: 12px;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .multi-select.open .ms-arrow { transform: rotate(180deg); }
+    .ms-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      z-index: 50;
+      max-height: 280px;
+      overflow-y: auto;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    .multi-select.open .ms-dropdown { display: block; }
+    .ms-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 0;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+    .ms-option:last-child { border-bottom: none; }
+    .ms-option:hover { background: var(--bg-alt); }
+    .ms-option input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #c9a94d;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ── Grouped dropdown headers ── */
+    .ms-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      user-select: none;
+      transition: background 0.2s;
+    }
+    .ms-group-header:hover { background: rgba(201,169,77,0.12); }
+    .ms-group-header .ms-group-arrow {
+      font-size: 11px;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .ms-group.open .ms-group-arrow { transform: rotate(180deg); }
+    .ms-group-body { display: none; }
+    .ms-group.open .ms-group-body { display: block; }
+    .ms-group:not(:last-child) { border-bottom: 1px solid var(--border); }
+    .ms-group-body .ms-option { padding-inline-start: 24px; }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      .quick-contact { gap: 10px; }
+      .qc-btn { padding: 11px 16px; font-size: 0.76rem; letter-spacing: 1px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-wrapper">
+      <a href="index.html" class="logo" data-i18n="brand">Auj Trust</a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="jewelry-elite-circle.html" data-i18n="nav_circle">Elite Circle</a></li>
+        <li><a href="services.html" data-i18n="nav_services">Services</a></li>
+        <li><a href="consultations.html" data-i18n="nav_consultations">Consultations</a></li>
+        <li><a href="masterclass.html" data-i18n="nav_masterclass">Masterclass</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="control-btn" id="langToggle">ع</button>
+        <button class="control-btn" id="themeToggle">☾</button>
+        <button class="control-btn menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero hero-small contact-hero">
+    <div class="hero-content">
+      <p class="hero-tagline" data-i18n="contact_hero_tag">Get in Touch</p>
+      <h1 data-i18n="contact_hero_title">Let's Begin a <span>Conversation</span></h1>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact-section">
+    <div class="container">
+
+      <!-- Quick channel buttons -->
+      <div class="quick-contact fade-in">
+        <a href="mailto:Aujtrust@gmail.com" class="qc-btn qc-email" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+          <span data-i18n="qc_email">Email Us</span>
+        </a>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- ── Info Column ── -->
+        <div class="contact-info fade-in">
+          <h3 data-i18n="contact_info_title">Private Consultation</h3>
+          <p data-i18n="contact_info_p">Every inquiry is treated with the utmost discretion.</p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-detail-text">
+              <strong data-i18n="contact_email">Email</strong>
+              <a href="mailto:Aujtrust@gmail.com">Aujtrust@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-detail-text">
+              <strong data-i18n="contact_phone">Phone</strong>
+              <a href="tel:+971504035557" dir="ltr" style="display:block;">+971 50 403 5557</a>
+              <a href="tel:+962798030425" dir="ltr" style="display:block; margin-top:4px;">+962 79 803 0425</a>
+            </div>
+          </div>
+
+
+          <div class="social-links" style="margin-top:30px;">
+            <a href="https://www.instagram.com/huthaifa_alqeisi" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tooltip="@huthaifa_alqeisi"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100049209583026" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-tooltip="Auj Trust"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/huthaifa-alqeisi-07634327" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="Auj Trust"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- ── Form Column ── -->
+        <div class="contact-form fade-in">
+
+          <!-- Badge -->
+          <div class="form-badge-wrap">
+            <span class="form-badge" data-i18n="form_badge">Premium Consultation</span>
+          </div>
+
+          <!-- CTA heading -->
+          <h3 class="form-cta-title" data-i18n="contact_cta_title">Book Your Consultation Now</h3>
+          <p class="form-trust-line" data-i18n="contact_trust_line">We will contact you within 24 hours</p>
+
+          <!-- Feedback messages -->
+          <div id="formSuccess" class="form-feedback form-success" style="display:none;">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="formSuccessText"></span>
+          </div>
+          <div id="formError" class="form-feedback form-error" style="display:none;"></div>
+
+          <form id="contactForm" novalidate>
+
+            <!-- Name (required) -->
+            <div class="form-group">
+              <label>
+                <span data-i18n="form_name">Full Name</span>
+                <span class="req-star">*</span>
+              </label>
+              <input type="text" name="name" required />
+            </div>
+
+            <!-- Phone (required) -->
+            <div class="form-group">
+              <label>
+                <span data-i18n="form_phone">Phone Number</span>
+                <span class="req-star">*</span>
+              </label>
+              <input type="tel" name="phone" dir="ltr" required />
+            </div>
+
+            <!-- Email (optional) -->
+            <div class="form-group">
+              <label>
+                <span data-i18n="form_email">Email</span>
+                <span class="opt-label" data-i18n="form_optional">(optional)</span>
+              </label>
+              <input type="email" name="email" />
+            </div>
+
+            <!-- Services / Consultations / Masterclass — multi-select -->
+            <div class="form-group">
+              <label data-i18n="form_service">Services of Interest</label>
+              <div class="multi-select" id="multiServiceSelect">
+                <div class="ms-trigger" tabindex="0">
+                  <div class="ms-chips" id="msChips">
+                    <span class="ms-placeholder" data-i18n="form_service_placeholder">— Select one or more —</span>
+                  </div>
+                  <span class="ms-arrow">▾</span>
+                </div>
+                <div class="ms-dropdown">
+
+                  <!-- Group: Services -->
+                  <div class="ms-group">
+                    <div class="ms-group-header">
+                      <span data-i18n="form_group_services">Services</span>
+                      <span class="ms-group-arrow">▾</span>
+                    </div>
+                    <div class="ms-group-body">
+                      <label class="ms-option">
+                        <input type="checkbox" value="Gem Appraisal" />
+                        <span data-i18n="form_service_opt1">Gem Appraisal</span>
+                      </label>
+                      <label class="ms-option">
+                        <input type="checkbox" value="Bespoke Design" />
+                        <span data-i18n="form_service_opt2">Bespoke Design</span>
+                      </label>
+                      <label class="ms-option">
+                        <input type="checkbox" value="Investment Advisory" />
+                        <span data-i18n="form_service_opt3">Investment Advisory</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Group: Consultations -->
+                  <div class="ms-group">
+                    <div class="ms-group-header">
+                      <span data-i18n="form_group_consultations">Consultations</span>
+                      <span class="ms-group-arrow">▾</span>
+                    </div>
+                    <div class="ms-group-body">
+                      <label class="ms-option">
+                        <input type="checkbox" value="General Consultation" />
+                        <span data-i18n="form_cons_opt1">General Consultation</span>
+                      </label>
+                      <label class="ms-option">
+                        <input type="checkbox" value="Comprehensive Development" />
+                        <span data-i18n="form_cons_opt2">Comprehensive Development</span>
+                      </label>
+                      <label class="ms-option">
+                        <input type="checkbox" value="Product Consulting" />
+                        <span data-i18n="form_cons_opt3">Product Consulting</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Group: Masterclass -->
+                  <div class="ms-group">
+                    <div class="ms-group-header">
+                      <span data-i18n="form_group_masterclass">Masterclass</span>
+                      <span class="ms-group-arrow">▾</span>
+                    </div>
+                    <div class="ms-group-body">
+                      <label class="ms-option">
+                        <input type="checkbox" value="Jewelry Design Masterclass" />
+                        <span data-i18n="form_mc_opt1">Jewelry Design Masterclass</span>
+                      </label>
+                      <label class="ms-option">
+                        <input type="checkbox" value="BRANDi Workshop" />
+                        <span data-i18n="form_mc_opt2">BRANDi Business Workshop</span>
+                      </label>
+                      <label class="ms-option">
+                        <input type="checkbox" value="Gemstones &amp; Pearls" />
+                        <span data-i18n="form_mc_opt3">Precious Gemstones &amp; Pearls</span>
+                      </label>
+                      <label class="ms-option">
+                        <input type="checkbox" value="Diamond Masterclass" />
+                        <span data-i18n="form_mc_opt4">Diamond Masterclass</span>
+                      </label>
+                      <label class="ms-option">
+                        <input type="checkbox" value="Retail Jewelry Diploma" />
+                        <span data-i18n="form_mc_opt5">Retail Jewelry Diploma</span>
+                      </label>
+                      <label class="ms-option">
+                        <input type="checkbox" value="Online Jewelry Sales" />
+                        <span data-i18n="form_mc_opt6">Online Jewelry Sales</span>
+                      </label>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <!-- Hidden inputs — carry the comma-joined selection to the form submission -->
+              <input type="hidden" name="service" id="formServiceValue" />
+              <input type="hidden" name="subject" id="formSubject" />
+            </div>
+
+            <!-- Message (optional) -->
+            <div class="form-group">
+              <label>
+                <span data-i18n="form_message">Message</span>
+                <span class="opt-label" data-i18n="form_optional">(optional)</span>
+              </label>
+              <textarea name="message"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-filled form-submit-btn" data-i18n="cta_book_now">Book Now</button>
+            <p class="form-urgency" data-i18n="form_urgency">Limited availability</p>
+
+          </form>
+        </div><!-- /.contact-form -->
+
+      </div><!-- /.contact-grid -->
+    </div><!-- /.container -->
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 data-i18n="footer_about_title">Auj Trust</h4>
+          <p data-i18n="footer_about_text">Master jeweler and trusted consultant.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/huthaifa_alqeisi" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tooltip="@huthaifa_alqeisi"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100049209583026" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-tooltip="Auj Trust"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/huthaifa-alqeisi-07634327" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="Auj Trust"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <a href="index.html"                data-i18n="nav_home">Home</a>
+          <a href="jewelry-elite-circle.html" data-i18n="nav_circle">Elite Circle</a>
+          <a href="services.html"             data-i18n="nav_services">Services</a>
+          <a href="consultations.html"        data-i18n="nav_consultations">Consultations</a>
+          <a href="masterclass.html"          data-i18n="nav_masterclass">Masterclass</a>
+          <a href="contact.html"              data-i18n="nav_contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_cons_title">Consultations</h4>
+          <a href="consultations.html" data-i18n="footer_cons1">General Consultation</a>
+          <a href="consultations.html" data-i18n="footer_cons2">Comprehensive Development</a>
+          <a href="consultations.html" data-i18n="footer_cons3">Product Consulting</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_connect">Connect</h4>
+          <p>Aujtrust@gmail.com</p>
+          <p dir="ltr"><i class="fa-solid fa-phone" style="color:var(--gold);margin-inline-end:6px;"></i>+971 50 403 5557</p>
+          <p dir="ltr"><i class="fa-solid fa-phone" style="color:var(--gold);margin-inline-end:6px;"></i>+962 79 803 0425</p>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <a href="legal.html#privacy-policy"    data-i18n="legal_toc_privacy">Privacy Policy</a>
+        <a href="legal.html#delivery-policy"   data-i18n="legal_toc_delivery">Delivery Policy</a>
+        <a href="legal.html#terms-conditions"  data-i18n="legal_toc_terms">Terms &amp; Conditions</a>
+        <a href="legal.html#refund-policy"     data-i18n="legal_toc_refund">Refund &amp; Cancellation Policy</a>
+      </div>
+      <div class="footer-payments">
+        <span class="footer-payments-label" data-i18n="footer_payments">Secure Payment Methods</span>
+        <div class="footer-payments-icons">
+          <img src="images/visa.svg" alt="Visa" class="payment-icon" loading="lazy" decoding="async" width="58" height="38" />
+          <img src="images/mastercard.svg" alt="Mastercard" class="payment-icon" loading="lazy" decoding="async" width="58" height="38" />
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer_rights">© 2026 Auj Trust. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "url": "https://www.aujtrust.com/contact.html",
+        "name": "Contact Auj Trust",
+        "description": "Contact and booking page for luxury jewelry consulting and masterclass enrollment.",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Auj Trust",
+          "email": "Aujtrust@gmail.com",
+          "telephone": "+971504035557",
+          "url": "https://www.aujtrust.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aujtrust.com/index.html" },
+          { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.aujtrust.com/contact.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>

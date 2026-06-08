@@ -1,0 +1,583 @@
+﻿<!DOCTYPE html>
+<!--
+  JEWELRY ELITE CIRCLE PAGE (jewelry-elite-circle.html)
+  EDIT TEXT:   script.js → translations{}  (keys prefixed ec_ and nav_circle)
+  EDIT IMAGES: each sector card uses a themed media header (.ec-card-media)
+               with a Font Awesome icon. To use a real photo instead, replace
+               the <span class="ec-card-media"> block with a <picture>/<img>.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jewelry Elite Circle — Auj Trust | 16 Specialized Industry Sectors</title>
+  <meta name="description" content="The Jewelry Elite Circle by Auj Trust — an exclusive professional network connecting suppliers, makers, designers, investors, and visionaries across 16 specialized jewelry sectors." />
+  <meta name="keywords" content="Jewelry Elite Circle, jewelry network, gemstone supply, natural diamond, lab grown diamonds, jewelry designers, jewelry manufacturing, jewelry investment, Auj Trust" />
+  <meta name="author" content="Auj Trust" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://www.aujtrust.com/jewelry-elite-circle.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Auj Trust" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_AE" />
+  <meta property="og:url" content="https://www.aujtrust.com/jewelry-elite-circle.html" />
+  <meta property="og:title" content="Jewelry Elite Circle — Auj Trust" />
+  <meta property="og:description" content="An exclusive professional network across 16 specialized jewelry sectors." />
+  <meta property="og:image" content="https://www.aujtrust.com/images/huthaifa-class.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jewelry Elite Circle — Auj Trust" />
+  <meta name="twitter:description" content="An exclusive professional network across 16 specialized jewelry sectors." />
+  <meta name="twitter:image" content="https://www.aujtrust.com/images/huthaifa-class.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Cormorant+Garamond:wght@400&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="modal-form.css" />
+  <link rel="stylesheet" href="circle-join-modal.css?v=7" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'" crossorigin="anonymous" referrerpolicy="no-referrer" /><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" /></noscript>
+  <style>
+    /* ---- Jewelry Elite Circle page extras ---- */
+    .ec-intro {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .ec-intro p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.9;
+    }
+
+    .ec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+      margin-top: 56px;
+    }
+
+    .ec-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-out),
+                  box-shadow 0.35s var(--ease-out),
+                  border-color 0.35s var(--ease);
+    }
+    .ec-card:hover,
+    .ec-card:focus-visible {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    /* Sector media header (placeholder image element) */
+    .ec-card-media {
+      position: relative;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 55%, var(--navy-light) 100%);
+      overflow: hidden;
+    }
+    .ec-card-media::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23d4a55c' stroke-width='0.6' opacity='0.4'><path d='M40 8L58 40L40 72L22 40Z'/><circle cx='40' cy='40' r='2.5'/><path d='M40 20L52 40L40 60L28 40Z' opacity='0.5'/></g></svg>");
+      background-size: 90px 90px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .ec-card-media i {
+      position: relative;
+      z-index: 1;
+      font-size: 3rem;
+      color: var(--gold-light);
+      transition: transform 0.4s var(--ease-out);
+    }
+    .ec-card:hover .ec-card-media i {
+      transform: scale(1.12);
+    }
+    .ec-card-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.5s var(--ease-out);
+    }
+    .ec-card:hover .ec-card-media img {
+      transform: scale(1.07);
+    }
+    .ec-card-num {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 18px;
+      z-index: 1;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(212, 165, 92, 0.30);
+      letter-spacing: -1px;
+    }
+
+    .ec-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 26px 24px 28px;
+    }
+    .ec-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .ec-card-desc {
+      flex: 1;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .ec-card-cta {
+      margin-top: auto;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: letter-spacing 0.3s var(--ease);
+    }
+    .ec-card:hover .ec-card-cta {
+      letter-spacing: 3px;
+    }
+
+    /* Closing call-to-action band */
+    .ec-cta {
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(212, 165, 92, 0.18), transparent 60%),
+        linear-gradient(135deg, #0a1220 0%, #0e1a2b 60%, #14223a 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .ec-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      color: #fff;
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+    .ec-cta h2 span {
+      color: var(--gold-light);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .ec-cta p {
+      max-width: 600px;
+      margin: 0 auto 36px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 300;
+      line-height: 1.85;
+    }
+    .ec-cta .btn {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      backdrop-filter: blur(10px);
+    }
+    .ec-cta .btn:hover { color: #fff; }
+
+    /* ---- Hero heading two-line treatment ---- */
+    .hero h1 small {
+      display: block;
+      font-size: 0.38em;
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 10px;
+    }
+    .hero h1 span {
+      display: block;
+    }
+
+    @media (max-width: 560px) {
+      .ec-grid { grid-template-columns: 1fr; }
+      .ec-card-media { height: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-wrapper">
+      <a href="index.html" class="logo-link">
+        <div class="logo-text">
+          <span class="logo-name" data-i18n="brand">Auj Trust</span>
+          <span class="logo-sub"  data-i18n="brand_sub">Jewelry Expert</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"          data-i18n="nav_home">Home</a></li>
+        <li><a href="jewelry-elite-circle.html" class="active" data-i18n="nav_circle">Elite Circle</a></li>
+        <li><a href="services.html"       data-i18n="nav_services">Services</a></li>
+        <li><a href="consultations.html"  data-i18n="nav_consultations">Consultations</a></li>
+        <li><a href="masterclass.html"    data-i18n="nav_masterclass">Masterclass</a></li>
+        <li><a href="contact.html"        data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="control-btn" id="langToggle">ع</button>
+        <button class="control-btn" id="themeToggle">☾</button>
+        <button class="control-btn menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero hero-small">
+    <div class="hero-content">
+      <span class="hero-tagline" data-i18n="ec_hero_tag">An Exclusive Professional Network</span>
+      <h1 data-i18n="ec_hero_title">Jewelry <span>Elite Circle</span></h1>
+      <p data-i18n="ec_hero_sub">A curated network connecting every link of the jewelry value chain — suppliers, makers, designers, investors, and visionaries — across 16 specialized sectors.</p>
+      <a href="#sectors" class="btn" data-i18n="ec_hero_btn" data-join-circle>Request to Join</a>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section>
+    <div class="container">
+      <div class="section-title fade-in">
+        <small data-i18n="ec_intro_tag">Why the Circle</small>
+        <h2 data-i18n="ec_intro_title">One Circle. Sixteen Sectors. Endless Opportunity.</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="ec-intro fade-in">
+        <p data-i18n="ec_intro_p">The Jewelry Elite Circle brings the entire industry under one roof. Choose the sector that matches your business, connect with verified partners, and unlock offers, requests, and collaborations tailored to your field.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORS GRID -->
+  <section id="sectors" style="padding-top:0;">
+    <div class="container">
+      <div class="section-title fade-in">
+        <small data-i18n="ec_sectors_tag">Explore the Sectors</small>
+        <div class="divider"></div>
+        <p class="ec-intro" data-i18n="ec_sectors_desc" style="margin-top:8px;">Select any sector below to express your interest and join the network.</p>
+      </div>
+
+      <div class="ec-grid">
+
+        <!-- 1 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Gemstone &amp; Pearl Supply" data-label-ar="توريدالاحجارالكريمةواللؤلؤ">
+          <span class="ec-card-media"><span class="ec-card-num">01</span><img src="images/gemstone&pearlsupply.jpeg" alt="Gemstone &amp; Pearl Supply" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s1_title">Gemstone &amp; Pearl Supply</h3>
+            <p class="ec-card-desc" data-i18n="ec_s1_desc">A dedicated platform for offers and requests for colored gemstones and pearls of various types, classifications, and quality grades.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 2 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Natural Diamond" data-label-ar="الالماسالطبيعي">
+          <span class="ec-card-media"><span class="ec-card-num">02</span><img src="images/naturaldiamond.jpeg" alt="Natural Diamond" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s2_title">Natural Diamond</h3>
+            <p class="ec-card-desc" data-i18n="ec_s2_desc">A space for natural diamond merchants and suppliers to exchange offers, prices, certified certificates, and explore reliable sources.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 3 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Lab-Grown Diamonds (LGD)" data-label-ar="الالماسالمصنعمخبريا">
+          <span class="ec-card-media"><span class="ec-card-num">03</span><img src="images/lgdlabgrowndiamond.jpeg" alt="Lab-Grown Diamonds" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s3_title">Lab-Grown Diamonds (LGD)</h3>
+            <p class="ec-card-desc" data-i18n="ec_s3_desc">A channel dedicated to the trade, supply, and discussion of the latest technologies and trends related to the lab-grown diamond market.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 4 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Machinery &amp; Tools Suppliers" data-label-ar="موردواالاتوالادوات">
+          <span class="ec-card-media"><span class="ec-card-num">04</span><img src="images/machineryandtoolssuppliers.jpeg" alt="Machinery &amp; Tools Suppliers" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s4_title">Machinery &amp; Tools Suppliers</h3>
+            <p class="ec-card-desc" data-i18n="ec_s4_desc">A section to showcase and provide the latest equipment, 3D printers, and goldsmithing and maintenance tools needed by jewelry workshops and factories.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 5 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Gold &amp; Jewelry Factories and Workshops" data-label-ar="مصانعوورشالذهبوالمجوهرات">
+          <span class="ec-card-media"><span class="ec-card-num">05</span><img src="images/factoryandworkshop.jpeg" alt="Gold &amp; Jewelry Factories and Workshops" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s5_title">Gold &amp; Jewelry Factories and Workshops</h3>
+            <p class="ec-card-desc" data-i18n="ec_s5_desc">An industrial platform that brings together factory owners and providers of manufacturing, casting, goldsmithing, and precious metal plating services to facilitate production processes.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 6 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Marketing Agencies" data-label-ar="وكالاتالتسويق">
+          <span class="ec-card-media"><span class="ec-card-num">06</span><img src="images/marketingagencies.jpeg" alt="Marketing Agencies" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s6_title">Marketing Agencies</h3>
+            <p class="ec-card-desc" data-i18n="ec_s6_desc">A channel to connect with specialists in digital marketing, content creation, advertising campaign management, and branding for the luxury and jewelry sector.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 7 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Jewelry Designers" data-label-ar="مصمموالمجوهرات">
+          <span class="ec-card-media"><span class="ec-card-num">07</span><img src="images/jewelrydesigner.png" alt="Jewelry Designers" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s7_title">Jewelry Designers</h3>
+            <p class="ec-card-desc" data-i18n="ec_s7_desc">A vibrant gathering place for designers to showcase their creations, discuss the latest design trends, and connect with factories and investors to turn models into real pieces.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 8 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Software &amp; ERP" data-label-ar="البرمجياتوانظمةERP">
+          <span class="ec-card-media"><span class="ec-card-num">08</span><img src="images/softwareanderp.jpeg" alt="Software &amp; ERP" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s8_title">Software &amp; ERP</h3>
+            <p class="ec-card-desc" data-i18n="ec_s8_desc">A space dedicated to technical solutions, enterprise resource planning (ERP) systems, point-of-sale (POS) software, and inventory management that facilitate accounting and operational processes.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 9 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Investment Opportunities" data-label-ar="الفرصالاستثمارية">
+          <span class="ec-card-media"><span class="ec-card-num">09</span><img src="images/investmentopportunities.png" alt="Investment Opportunities" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s9_title">Investment Opportunities</h3>
+            <p class="ec-card-desc" data-i18n="ec_s9_desc">A professional space to explore and discuss business partnerships, expansion opportunities, and available investments in the gold and jewelry sector.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 10 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Packaging &amp; Display Supplies" data-label-ar="مستلزماتالتغليفوالعرض">
+          <span class="ec-card-media"><span class="ec-card-num">10</span><img src="images/packging&desplaysupply.jpeg" alt="Packaging &amp; Display Supplies" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s10_title">Packaging &amp; Display Supplies</h3>
+            <p class="ec-card-desc" data-i18n="ec_s10_desc">A section to showcase the latest luxury packaging solutions, boxes, bags, and display stands and props that highlight the brand identity in the best way.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 11 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Contractors" data-label-ar="المقاولون">
+          <span class="ec-card-media"><span class="ec-card-num">11</span><img src="images/contractors.jpeg" alt="Contractors" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s11_title">Contractors</h3>
+            <p class="ec-card-desc" data-i18n="ec_s11_desc">A platform to connect with contracting companies and specialized executers in equipping, building, and finishing jewelry showrooms and factories according to the required security and engineering standards.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 12 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Wholesale Supply" data-label-ar="توريدالجملة">
+          <span class="ec-card-media"><span class="ec-card-num">12</span><img src="images/wholesalesupply.jpeg" alt="Wholesale Supply" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s12_title">Wholesale Supply</h3>
+            <p class="ec-card-desc" data-i18n="ec_s12_desc">A space dedicated to merchants and suppliers to offer and request wholesale quantities of jewelry and ready-made gold pieces to supply retail stores.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 13 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Retail Shop Requirements" data-label-ar="مستلزماتمتاجرالتجزئة">
+          <span class="ec-card-media"><span class="ec-card-num">13</span><img src="images/retailshoprequirements.jpeg" alt="Retail Shop Requirements" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s13_title">Retail Shop Requirements</h3>
+            <p class="ec-card-desc" data-i18n="ec_s13_desc">A section to discuss and provide all the daily operational and logistical needs required by jewelry showrooms and retail stores to ensure efficient workflow.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 14 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Startup Requirements" data-label-ar="متطلبات الشركات الناشئة">
+          <span class="ec-card-media"><span class="ec-card-num">14</span><img src="images/startuprecruintments.png" alt="Startup Requirements" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s14_title">Startup Requirements</h3>
+            <p class="ec-card-desc" data-i18n="ec_s14_desc">A dedicated space to support jewelry entrepreneurs and new ventures — covering licensing, sourcing, branding, and the essential building blocks needed to launch a successful jewelry business.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 15 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Consultants &amp; Experts" data-label-ar="الاستشاريونوالخبراء">
+          <span class="ec-card-media"><span class="ec-card-num">15</span><img src="images/consultant-experts.jpeg" alt="Consultants &amp; Experts" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s15_title">Consultants &amp; Experts</h3>
+            <p class="ec-card-desc" data-i18n="ec_s15_desc">A channel dedicated to exchanging strategic consultations and specialized expertise in the management, operation, and development of jewelry businesses.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+        <!-- 16 -->
+        <a href="contact.html" class="ec-card fade-in" data-join-circle
+           data-label-en="Interior / Showroom Design" data-label-ar="تصميمالمعارضوالديكورالداخلي">
+          <span class="ec-card-media"><span class="ec-card-num">16</span><img src="images/interior-showroomdesign.jpeg" alt="Interior / Showroom Design" loading="lazy" decoding="async" /></span>
+          <span class="ec-card-body">
+            <h3 class="ec-card-title" data-i18n="ec_s16_title">Interior / Showroom Design</h3>
+            <p class="ec-card-desc" data-i18n="ec_s16_desc">A dedicated space to discuss the latest trends in jewelry showroom design, space planning, interior decor, and lighting that enhance the customer experience and highlight the beauty of the exhibits.</p>
+            <span class="ec-card-cta" data-i18n="ec_card_cta">Join This Sector →</span>
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="ec-cta">
+    <div class="container">
+      <h2 data-i18n="ec_cta_title">Ready to Join the <span>Circle</span>?</h2>
+      <p data-i18n="ec_cta_desc">Tell us which sector fits your business and our team will connect you with the right network within 24 hours.</p>
+      <a href="contact.html" class="btn" data-join-circle data-i18n="ec_cta_btn">Request to Join</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="logo.svg?v=3" alt="Auj Trust" class="footer-logo" loading="lazy" decoding="async" />
+          <p data-i18n="footer_about_text">Master jeweler, certified gemologist, and trusted consultant for discerning collectors worldwide.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/huthaifa_alqeisi" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tooltip="@huthaifa_alqeisi"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100049209583026" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-tooltip="Auj Trust"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/huthaifa-alqeisi-07634327" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="Auj Trust"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <a href="index.html"                data-i18n="nav_home">Home</a>
+          <a href="jewelry-elite-circle.html" data-i18n="nav_circle">Elite Circle</a>
+          <a href="services.html"             data-i18n="nav_services">Services</a>
+          <a href="consultations.html"        data-i18n="nav_consultations">Consultations</a>
+          <a href="masterclass.html"          data-i18n="nav_masterclass">Masterclass</a>
+          <a href="contact.html"              data-i18n="nav_contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_cons_title">Consultations</h4>
+          <a href="consultations.html" data-i18n="footer_cons1">General Consultation</a>
+          <a href="consultations.html" data-i18n="footer_cons2">Comprehensive Development</a>
+          <a href="consultations.html" data-i18n="footer_cons3">Product Consulting</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_connect">Connect</h4>
+          <p>Aujtrust@gmail.com</p>
+          <p dir="ltr"><i class="fa-solid fa-phone" style="color:var(--gold);margin-inline-end:6px;"></i>+971 50 403 5557</p>
+          <p dir="ltr"><i class="fa-solid fa-phone" style="color:var(--gold);margin-inline-end:6px;"></i>+962 79 803 0425</p>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <a href="legal.html#privacy-policy"    data-i18n="legal_toc_privacy">Privacy Policy</a>
+        <a href="legal.html#delivery-policy"   data-i18n="legal_toc_delivery">Delivery Policy</a>
+        <a href="legal.html#terms-conditions"  data-i18n="legal_toc_terms">Terms &amp; Conditions</a>
+        <a href="legal.html#refund-policy"     data-i18n="legal_toc_refund">Refund &amp; Cancellation Policy</a>
+      </div>
+      <div class="footer-payments">
+        <span class="footer-payments-label" data-i18n="footer_payments">Secure Payment Methods</span>
+        <div class="footer-payments-icons">
+          <img src="images/visa.svg" alt="Visa" class="payment-icon" loading="lazy" decoding="async" width="58" height="38" />
+          <img src="images/mastercard.svg" alt="Mastercard" class="payment-icon" loading="lazy" decoding="async" width="58" height="38" />
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer_rights">© 2026 Auj Trust. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Jewelry Elite Circle — Auj Trust",
+        "url": "https://www.aujtrust.com/jewelry-elite-circle.html",
+        "description": "An exclusive professional network connecting suppliers, makers, designers, investors, and visionaries across 16 specialized jewelry sectors.",
+        "inLanguage": ["en","ar"],
+        "isPartOf": { "@type": "WebSite", "name": "Auj Trust", "url": "https://www.aujtrust.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aujtrust.com/index.html" },
+          { "@type": "ListItem", "position": 2, "name": "Jewelry Elite Circle", "item": "https://www.aujtrust.com/jewelry-elite-circle.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Localize the sector label passed to the request modal -->
+  <script>
+    (function () {
+      function syncCircleLabels() {
+        var lang = (localStorage.getItem('lang') === 'ar') ? 'ar' : 'en';
+        document.querySelectorAll('.ec-card[data-join-circle]').forEach(function (card) {
+          var label = (lang === 'ar')
+            ? card.getAttribute('data-label-ar')
+            : card.getAttribute('data-label-en');
+          if (label) card.setAttribute('data-modal-label', label);
+        });
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        syncCircleLabels();
+        var langBtn = document.getElementById('langToggle');
+        if (langBtn) {
+          langBtn.addEventListener('click', function () {
+            setTimeout(syncCircleLabels, 60);
+          });
+        }
+      });
+    })();
+  </script>
+
+  <script src="script.js?v=4"></script>
+  <script src="modal-form.js?v=2"></script>
+  <script src="circle-join-modal.js?v=7"></script>
+</body>
+</html>

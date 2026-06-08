@@ -1,0 +1,522 @@
+﻿<!DOCTYPE html>
+<!--
+  Auj Trust — Jewelry Expert & Consultant
+  HOME PAGE (index.html)
+  -----------------------------------------------
+  EDIT TEXT:   script.js → translations{}
+  EDIT IMAGES: replace src paths below (marked with EDIT IMAGE)
+  EDIT LINKS:  search "EDIT LINK" comments
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auj Trust — Jewelry Expert & Consultant | أوج الثقة</title>
+  <meta name="description" content="Auj Trust — luxury jewelry consulting, jewelry brand strategy, jewelry product development, and jewelry masterclass programs by jewelry experts." />
+  <meta name="keywords" content="Luxury Jewelry Consulting, Jewelry Brand Strategy, Jewelry Product Development, Jewelry Masterclass, gem appraisal, bespoke jewelry design, investment grade jewelry" />
+  <meta name="author" content="Auj Trust" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://www.aujtrust.com/index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Auj Trust" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_AE" />
+  <meta property="og:url" content="https://www.aujtrust.com/index.html" />
+  <meta property="og:title" content="Auj Trust — Jewelry Expert & Consultant" />
+  <meta property="og:description" content="Luxury jewelry consulting, brand strategy, product development, and masterclass programs by jewelry experts." />
+  <meta property="og:image" content="https://www.aujtrust.com/images/huthaifa-portrait-new.jpg" />
+  <meta property="og:image:alt" content="Auj Trust — Jewelry Expert" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Auj Trust — Jewelry Expert & Consultant" />
+  <meta name="twitter:description" content="Luxury jewelry consulting, brand strategy, product development, and masterclass programs." />
+  <meta name="twitter:image" content="https://www.aujtrust.com/images/huthaifa-portrait-new.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="images/huthaifa-portrait-new.webp" type="image/webp" imagesrcset="images/huthaifa-portrait-new.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Cormorant+Garamond:wght@400&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="modal-form.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'" crossorigin="anonymous" referrerpolicy="no-referrer" /><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" /></noscript>
+  <style>
+    /* ── Credentials (no logo) ── */
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 44px;
+    }
+    .credential-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .credential-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .credential-card h4 {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    /* ── Companies grid ── */
+    .companies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 44px;
+    }
+    .company-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text);
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .company-tile:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .company-tile-more {
+      border: 1px dashed var(--gold);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: default;
+    }
+    .company-tile-more:hover {
+      background: rgba(201,169,77,.06);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .company-more-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .company-more-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    /* ── Countries grid ── */
+    .countries-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+      justify-content: center;
+    }
+    .country-tag {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 8px 20px;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .country-tag:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <div class="nav-wrapper">
+
+      <!-- Logo: SVG mark + text name -->
+      <a href="index.html" class="logo-link">
+        <!-- EDIT IMAGE: replace logo.svg with your file if needed -->        <div class="logo-text">
+          <span class="logo-name" data-i18n="brand">Auj Trust</span>
+          <span class="logo-sub"  data-i18n="brand_sub">Jewelry Expert</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html"       data-i18n="nav_home">Home</a></li>
+        <li><a href="jewelry-elite-circle.html" data-i18n="nav_circle">Jewelry Elite Circle</a></li>
+        <li><a href="services.html"       data-i18n="nav_services">Services</a></li>
+        <li><a href="consultations.html"  data-i18n="nav_consultations">Consultations</a></li>
+        <li><a href="masterclass.html"    data-i18n="nav_masterclass">Masterclass</a></li>
+        <li><a href="contact.html"        data-i18n="nav_contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="control-btn" id="langToggle"  title="Switch language">ع</button>
+        <button class="control-btn" id="themeToggle" title="Toggle dark/light">☾</button>
+        <button class="control-btn menu-toggle" id="menuToggle" title="Menu">☰</button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <!-- EDIT IMAGE: change .hero background-image in style.css -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tagline" data-i18n="hero_tag">Master Jeweler & Consultant</p>
+      <h1 data-i18n="hero_title">The Art of <span>Timeless</span> Jewelry</h1>
+      <p data-i18n="hero_sub">Crafting elegance, curating legacy. Expert consultancy for connoisseurs of fine jewelry.</p>
+      <a href="contact.html" class="btn" data-i18n="cta_book"
+         data-modal-type="consultation">Book a Consultation</a>
+    </div>
+  </section>
+
+  <!-- ===================== INTRO ===================== -->
+  <section class="intro">
+    <div class="container">
+      <div class="intro-grid">
+
+        <div class="intro-logo fade-in">
+          <!-- EDIT IMAGE: replace with updated brand logo -->
+          <img
+            src="images/logoAuj.jpeg"
+            alt="Auj Trust — Luxury Jewelry Consulting Brand"
+            fetchpriority="high"
+            decoding="async"
+            loading="eager"
+            width="900"
+            height="380" />
+        </div>
+
+        <div class="intro-text fade-in">
+          <small style="color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:16px;" data-i18n="intro_tag">About Huthaifa</small>
+          <h2 data-i18n="intro_title">A Lifetime Devoted to Precious Artistry</h2>
+          <div style="width:60px;height:2px;background:var(--gold);margin:20px 0;"></div>
+          <p data-i18n="intro_p1">With over two decades of experience in the world of fine jewelry, Auj Trust stands as a trusted authority in gem evaluation, bespoke design consultancy, and investment-grade acquisitions.</p>
+          <p data-i18n="intro_p2"></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES PREVIEW ===================== -->
+  <section style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="section-title fade-in">
+        <small data-i18n="services_tag">What I Offer</small>
+        <h2 data-i18n="services_title">Signature Services</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="cards">
+        <a href="contact.html?service=Gem%20Appraisal#contact-section" class="card card-link fade-in"
+           data-modal-type="service" data-modal-label="Gem Appraisal">
+          <div class="card-icon">◆</div>
+          <h3 data-i18n="s1_title">Gem Appraisal</h3>
+          <p data-i18n="s1_text">Certified evaluation of diamonds, rubies, emeralds, and rare stones with detailed reports.</p>
+          <span class="card-cta" data-i18n="card_request">Request Service →</span>
+        </a>
+        <a href="contact.html?service=Bespoke%20Design#contact-section" class="card card-link fade-in"
+           data-modal-type="service" data-modal-label="Bespoke Design">
+          <div class="card-icon">✦</div>
+          <h3 data-i18n="s2_title">Bespoke Design</h3>
+          <p data-i18n="s2_text">Private consultation to bring your vision of a unique heirloom piece to life.</p>
+          <span class="card-cta" data-i18n="card_request">Request Service →</span>
+        </a>
+        <a href="contact.html?service=Investment%20Advisory#contact-section" class="card card-link fade-in"
+           data-modal-type="service" data-modal-label="Investment Advisory">
+          <div class="card-icon">❖</div>
+          <h3 data-i18n="s3_title">Investment Advisory</h3>
+          <p data-i18n="s3_text">Guidance on acquiring, holding, and trading investment-grade jewelry assets.</p>
+          <span class="card-cta" data-i18n="card_request">Request Service →</span>
+        </a>
+        <a href="contact.html?service=Specialized%20Courses#contact-section" class="card card-link fade-in"
+           data-modal-type="service" data-modal-label="Specialized Courses">
+          <div class="card-icon">✺</div>
+          <h3 data-i18n="s4_title">Specialized Courses</h3>
+          <p data-i18n="s4_text">Specialized courses in the world of jewelry, certified by the International Diamond Council and the Jewelry Technology Research Laboratory.</p>
+          <span class="card-cta" data-i18n="card_request">Request Service →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CREDENTIALS ===================== -->
+  <section style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="section-title fade-in">
+        <small data-i18n="about_credentials_tag">Credentials</small>
+        <h2 data-i18n="about_credentials_title">Internationally Accredited Expert</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="credentials-grid">
+        <div class="credential-card fade-in">
+          <h4 data-i18n="cred_jtr">Certified by JTR — Jewelry Technology Research Laboratory</h4>
+        </div>
+        <div class="credential-card fade-in">
+          <h4 data-i18n="cred_idc">Certified by IDC — International Diamond Council</h4>
+        </div>
+        <div class="credential-card fade-in">
+          <h4 data-i18n="cred_ceo">CEO — Group of Companies</h4>
+        </div>
+        <div class="credential-card fade-in">
+          <h4 data-i18n="cred_expert">Chairs a multidisciplinary team of specialists across all jewelry industry sectors</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BRANDS SERVED ===================== -->
+  <section>
+    <div class="container">
+      <div class="section-title fade-in">
+        <small data-i18n="about_companies_tag">Trusted Partners</small>
+        <h2 data-i18n="about_companies_title">Brands We Have Served</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="companies-grid">
+        <div class="company-tile fade-in">Graff</div>
+        <div class="company-tile fade-in">Cartier</div>
+        <div class="company-tile fade-in">Damas</div>
+        <div class="company-tile fade-in">Mikimoto</div>
+        <div class="company-tile fade-in">Machu Picchu</div>
+        <div class="company-tile fade-in">Roberto Coin</div>
+        <div class="company-tile fade-in">Fope</div>
+        <div class="company-tile fade-in">Pasquale Bruni</div>
+        <div class="company-tile fade-in">Al Darwish</div>
+        <div class="company-tile fade-in">Fabergé</div>
+        <div class="company-tile fade-in">De Beers</div>
+        <div class="company-tile fade-in">Forever</div>
+        <div class="company-tile fade-in">Shami</div>
+        <div class="company-tile fade-in">Rich N Famous</div>
+        <div class="company-tile company-tile-more fade-in">
+          <span class="company-more-num">+40</span>
+          <span class="company-more-label en-text">more brands</span>
+          <span class="company-more-label ar-text">علامة أخرى</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COUNTRIES ===================== -->
+  <section style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="section-title fade-in">
+        <small data-i18n="about_countries_tag">Global Footprint</small>
+        <h2 data-i18n="about_countries_title">Countries of Operation</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="countries-grid fade-in">
+        <span class="country-tag en-text">UAE</span>
+        <span class="country-tag ar-text">الإمارات</span>
+        <span class="country-tag en-text">Saudi Arabia</span>
+        <span class="country-tag ar-text">السعودية</span>
+        <span class="country-tag en-text">Oman</span>
+        <span class="country-tag ar-text">عُمان</span>
+        <span class="country-tag en-text">Bahrain</span>
+        <span class="country-tag ar-text">البحرين</span>
+        <span class="country-tag en-text">Kuwait</span>
+        <span class="country-tag ar-text">الكويت</span>
+        <span class="country-tag en-text">Qatar</span>
+        <span class="country-tag ar-text">قطر</span>
+        <span class="country-tag en-text">United Kingdom</span>
+        <span class="country-tag ar-text">بريطانيا</span>
+        <span class="country-tag en-text">France</span>
+        <span class="country-tag ar-text">فرنسا</span>
+        <span class="country-tag en-text">Spain</span>
+        <span class="country-tag ar-text">إسبانيا</span>
+        <span class="country-tag en-text">Jordan</span>
+        <span class="country-tag ar-text">الأردن</span>
+        <span class="country-tag en-text">Canada</span>
+        <span class="country-tag ar-text">كندا</span>
+        <span class="country-tag en-text">USA</span>
+        <span class="country-tag ar-text">أمريكا</span>
+        <span class="country-tag en-text">Egypt</span>
+        <span class="country-tag ar-text">مصر</span>
+        <span class="country-tag en-text">Germany</span>
+        <span class="country-tag ar-text">ألمانيا</span>
+        <span class="country-tag en-text">Tunisia</span>
+        <span class="country-tag ar-text">تونس</span>
+        <span class="country-tag en-text">Turkey</span>
+        <span class="country-tag ar-text">تركيا</span>
+        <span class="country-tag en-text">Hong Kong</span>
+        <span class="country-tag ar-text">هونغ كونغ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MASTERCLASS CTA ===================== -->
+  <section style="text-align:center;">
+    <div class="container fade-in">
+      <h2 style="font-size:2.5rem;margin-bottom:30px;" data-i18n="mc_intro_title">Unlock the Secrets of Fine Jewelry</h2>
+      <a href="masterclass.html" class="btn btn-filled" data-i18n="cta_enroll"
+         data-modal-type="masterclass">Enroll Now</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-col">
+          <!-- EDIT IMAGE: footer logo -->
+          <img src="logo.svg?v=3" alt="Auj Trust" class="footer-logo" loading="lazy" decoding="async" />
+          <p data-i18n="footer_about_text">Master jeweler, certified gemologist, and trusted consultant for discerning collectors worldwide.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/huthaifa_alqeisi" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tooltip="@huthaifa_alqeisi"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100049209583026" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-tooltip="Auj Trust"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/huthaifa-alqeisi-07634327" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="Auj Trust"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <a href="index.html"                data-i18n="nav_home">Home</a>
+          <a href="jewelry-elite-circle.html" data-i18n="nav_circle">Elite Circle</a>
+          <a href="services.html"             data-i18n="nav_services">Services</a>
+          <a href="consultations.html"        data-i18n="nav_consultations">Consultations</a>
+          <a href="masterclass.html"          data-i18n="nav_masterclass">Masterclass</a>
+          <a href="contact.html"              data-i18n="nav_contact">Contact</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_cons_title">Consultations</h4>
+          <a href="consultations.html" data-i18n="footer_cons1">General Consultation</a>
+          <a href="consultations.html" data-i18n="footer_cons2">Comprehensive Development</a>
+          <a href="consultations.html" data-i18n="footer_cons3">Product Consulting</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_connect">Connect</h4>
+          <p>Aujtrust@gmail.com</p>
+          <p dir="ltr"><i class="fa-solid fa-phone" style="color:var(--gold);margin-inline-end:6px;"></i>+971 50 403 5557</p>
+          <p dir="ltr"><i class="fa-solid fa-phone" style="color:var(--gold);margin-inline-end:6px;"></i>+962 79 803 0425</p>
+        </div>
+
+      </div>
+      <div class="footer-legal">
+        <a href="legal.html#privacy-policy"    data-i18n="legal_toc_privacy">Privacy Policy</a>
+        <a href="legal.html#delivery-policy"   data-i18n="legal_toc_delivery">Delivery Policy</a>
+        <a href="legal.html#terms-conditions"  data-i18n="legal_toc_terms">Terms &amp; Conditions</a>
+        <a href="legal.html#refund-policy"     data-i18n="legal_toc_refund">Refund &amp; Cancellation Policy</a>
+      </div>
+      <div class="footer-payments">
+        <span class="footer-payments-label" data-i18n="footer_payments">Secure Payment Methods</span>
+        <div class="footer-payments-icons">
+          <img src="images/visa.svg" alt="Visa" class="payment-icon" loading="lazy" decoding="async" width="58" height="38" />
+          <img src="images/mastercard.svg" alt="Mastercard" class="payment-icon" loading="lazy" decoding="async" width="58" height="38" />
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer_rights">© 2026 Auj Trust. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.aujtrust.com/#organization",
+        "name": "Auj Trust",
+        "url": "https://www.aujtrust.com/",
+        "logo": "https://www.aujtrust.com/logo.svg",
+        "email": "Aujtrust@gmail.com",
+        "telephone": "+971504035557",
+        "sameAs": [
+          "https://www.instagram.com/huthaifa_alqeisi",
+          "https://www.facebook.com/profile.php?id=100049209583026",
+          "https://www.linkedin.com/in/huthaifa-alqeisi-07634327"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.aujtrust.com/#person",
+        "name": "Auj Trust",
+        "jobTitle": "Master Jeweler, Certified Gemologist & Luxury Jewelry Consultant",
+        "image": "https://www.aujtrust.com/images/huthaifa-portrait-new.jpg",
+        "url": "https://www.aujtrust.com/",
+        "email": "Aujtrust@gmail.com",
+        "telephone": "+971504035557",
+        "knowsAbout": [
+          "Luxury Jewelry Consulting",
+          "Jewelry Brand Strategy",
+          "Jewelry Product Development",
+          "Jewelry Masterclass",
+          "Gem Appraisal",
+          "Bespoke Jewelry Design",
+          "Investment-Grade Jewelry"
+        ],
+        "hasCredential": [
+          "Certified by JTR — Jewelry Technology Research Laboratory",
+          "Certified by IDC — International Diamond Council"
+        ],
+        "sameAs": [
+          "https://www.instagram.com/huthaifa_alqeisi",
+          "https://www.facebook.com/profile.php?id=100049209583026",
+          "https://www.linkedin.com/in/huthaifa-alqeisi-07634327"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.aujtrust.com/#service",
+        "name": "Auj Trust — Luxury Jewelry Consulting",
+        "url": "https://www.aujtrust.com/",
+        "image": "https://www.aujtrust.com/images/huthaifa-portrait-new.jpg",
+        "description": "Luxury jewelry consulting, jewelry brand strategy, jewelry product development, and jewelry masterclass programs.",
+        "priceRange": "$$$",
+        "areaServed": [
+          "United Arab Emirates","Saudi Arabia","Oman","Bahrain","Kuwait","Qatar",
+          "United Kingdom","France","Spain","Jordan","Canada","United States",
+          "Egypt","Germany","Tunisia","Turkey","Hong Kong"
+        ],
+        "founder": { "@id": "https://www.aujtrust.com/#person" },
+        "provider": { "@id": "https://www.aujtrust.com/#organization" },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Signature Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gem Appraisal" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bespoke Design" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Investment Advisory" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Specialized Courses" } }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.aujtrust.com/#website",
+        "url": "https://www.aujtrust.com/",
+        "name": "Auj Trust",
+        "publisher": { "@id": "https://www.aujtrust.com/#organization" },
+        "inLanguage": ["en","ar"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aujtrust.com/index.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="script.js?v=2"></script>
+  <script src="modal-form.js"></script>
+</body>
+</html>

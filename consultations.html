@@ -1,0 +1,488 @@
+﻿<!DOCTYPE html>
+<!--
+  CONSULTATIONS PAGE — Auj Trust (consultations.html)
+  Dedicated page for specialized consulting services (extracted from services.html).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jewelry Consultations — Auj Trust | Luxury Jewelry Consulting</title>
+  <meta name="description" content="Specialized jewelry consultations by Auj Trust: diagnostic, comprehensive brand development, and product consulting for luxury jewelry houses worldwide." />
+  <meta name="keywords" content="Luxury Jewelry Consulting, Jewelry Brand Strategy, Jewelry Product Development, jewelry consultations, jewelry diagnostic, Auj Trust" />
+  <meta name="author" content="Auj Trust" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://www.aujtrust.com/consultations.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Auj Trust" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_AE" />
+  <meta property="og:url" content="https://www.aujtrust.com/consultations.html" />
+  <meta property="og:title" content="Jewelry Consultations — Auj Trust" />
+  <meta property="og:description" content="Diagnostic, comprehensive development, and product consulting for luxury jewelry brands." />
+  <meta property="og:image" content="https://www.aujtrust.com/images/huthaifa-portrait-new.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jewelry Consultations — Auj Trust" />
+  <meta name="twitter:description" content="Diagnostic, comprehensive development, and product consulting for luxury jewelry brands." />
+  <meta name="twitter:image" content="https://www.aujtrust.com/images/huthaifa-portrait-new.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Cormorant+Garamond:wght@400&family=Cairo:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="modal-form.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'" crossorigin="anonymous" referrerpolicy="no-referrer" /><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" /></noscript>
+  <style>
+    body[dir="rtl"] { font-family: 'Cairo', 'Amiri', sans-serif; }
+
+    /* Hero — delegates to global .hero / .hero-small from style.css */
+    .srv-hero-desc {
+      margin-top: 14px;
+      color: rgba(255,255,255,.85);
+      font-size: clamp(0.95rem, 2vw, 1.12rem);
+      font-weight: 300;
+      line-height: 1.85;
+      max-width: 680px;
+      margin-inline: auto;
+    }
+
+    .cons-intro {
+      max-width: 900px;
+      margin: 0 auto 50px;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .cons-intro p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+    }
+    [lang="ar"] .cons-intro p {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.05rem;
+      line-height: 2.1;
+    }
+
+    .cat-section { margin-bottom: 60px; }
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .cat-icon {
+      width: 54px; height: 54px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: var(--gold);
+      flex-shrink: 0;
+    }
+    .cat-header h2 { font-size: clamp(1.3rem, 3vw, 1.9rem); color: var(--text); }
+
+    .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+    .srv-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all .4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .srv-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .4s ease;
+    }
+    body[dir="ltr"] .srv-card::after { transform-origin: left; }
+    .srv-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: var(--gold);
+    }
+    .srv-card:hover::after { transform: scaleX(1); }
+    .srv-card-name {
+      font-family: 'Playfair Display', 'Amiri', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .srv-card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      flex: 1;
+    }
+    .srv-card-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      font-size: 12px;
+      letter-spacing: .5px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    .badge-gold { border: 1px solid var(--gold); color: var(--gold); background: transparent; }
+    .badge-dark { background: var(--bg-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* CTA Block — matches site navy/gold system */
+    .cons-cta {
+      margin-top: 30px;
+      padding: 72px 30px;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(212,165,92,.16), transparent 60%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 60%, var(--navy-light) 100%);
+      color: #fff;
+      text-align: center;
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+    }
+    .cons-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23d4a55c' stroke-width='0.6' opacity='0.18'><path d='M40 8L58 40L40 72L22 40Z'/><circle cx='40' cy='40' r='2.5'/></g></svg>");
+      background-size: 100px 100px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .cons-cta > * { position: relative; z-index: 1; }
+    .cons-cta h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: #fff;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+    .cons-cta h3 span { color: var(--gold-light); font-style: italic; font-weight: 400; }
+    .cons-cta p {
+      color: rgba(255,255,255,.82);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.85;
+      font-weight: 300;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+    }
+    .cons-cta-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cons-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 30px;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all .25s ease;
+      border-radius: 2px;
+    }
+    .cons-btn-gold {
+      background: var(--gold);
+      color: #0b0b0b;
+      border: 1.5px solid var(--gold);
+      font-weight: 700;
+    }
+    .cons-btn-gold:hover { background: transparent; color: var(--gold); transform: translateY(-2px); }
+    .cons-btn-wa {
+      background: transparent;
+      color: #25d366;
+      border: 1.5px solid #25d366;
+      font-weight: 600;
+    }
+    .cons-btn-wa:hover { background: #25d366; color: #fff; transform: translateY(-2px); }
+
+    @media (max-width: 1024px) { .srv-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px)  {
+      .srv-grid { grid-template-columns: 1fr; gap: 16px; }
+      .srv-card { padding: 22px 18px; }
+      .cons-cta { padding: 52px 20px; border-radius: var(--radius-sm); }
+      .cons-intro p { font-size: 1rem; }
+      .cat-header { gap: 12px; }
+      .cat-icon { width: 44px; height: 44px; font-size: 18px; }
+    }
+    @media (max-width: 400px) {
+      .cons-cta-actions { flex-direction: column; align-items: stretch; }
+      .cons-btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-wrapper">
+      <a href="index.html" class="logo-link">        <div class="logo-text">
+          <span class="logo-name" data-i18n="brand">Auj Trust</span>
+          <span class="logo-sub"  data-i18n="brand_sub">Jewelry Expert</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html"          data-i18n="nav_home">Home</a></li>
+        <li><a href="jewelry-elite-circle.html" data-i18n="nav_circle">Elite Circle</a></li>
+        <li><a href="services.html"       data-i18n="nav_services">Services</a></li>
+        <li><a href="consultations.html"  data-i18n="nav_consultations" class="active">Consultations</a></li>
+        <li><a href="masterclass.html"    data-i18n="nav_masterclass">Masterclass</a></li>
+        <li><a href="contact.html"        data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="control-btn" id="langToggle">ع</button>
+        <button class="control-btn" id="themeToggle">☾</button>
+        <button class="control-btn menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero hero-small">
+    <div class="hero-content">
+      <span class="hero-tagline" data-i18n="cons_hero_tag">Expertise &amp; Guidance</span>
+      <h1 data-i18n="cons_hero_title">Specialized <span>Consultations</span></h1>
+      <p class="srv-hero-desc" data-i18n="cons_hero_desc">Strategic consulting grounded in decades of experience — helping individuals, stores, and companies make smart decisions in design, investment, and growth.</p>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main style="padding: 80px 0;">
+    <div class="container">
+
+      <div class="cons-intro fade-in">
+        <p data-i18n="cons_intro_p">Every consultation is tailored, discreet, and built around your goals. From a single diagnostic session to a full six-month development contract, these programs combine refined taste with scientific precision.</p>
+      </div>
+
+      <section class="cat-section fade-in">
+        <div class="cat-header">
+          <div class="cat-icon">💡</div>
+          <div>
+            <h2>
+              <span class="ar-text">الاستشارات التخصصية</span>
+              <span class="en-text">Specialized Consulting Services</span>
+            </h2>
+          </div>
+        </div>
+        <div class="srv-grid">
+
+          <div class="srv-card">
+            <div class="srv-card-name"><span class="ar-text">استشارة عامة</span><span class="en-text">General Consultation</span></div>
+            <div class="srv-card-desc">
+              <span class="ar-text">استشارة تشخيصية لمشروع أو محل أو شركة.</span>
+              <span class="en-text">A diagnostic consultation for a project store or company.</span>
+            </div>
+            <div class="srv-card-meta">
+              <span class="badge badge-gold">⏱ <span class="ar-text">شهر</span><span class="en-text">1 Month</span></span>
+              <span class="badge badge-dark">💵 $500 – $2,500</span>
+            </div>
+          </div>
+
+          <div class="srv-card">
+            <div class="srv-card-name"><span class="ar-text">استشارات التطوير الشاملة</span><span class="en-text">Comprehensive Development Consulting</span></div>
+            <div class="srv-card-desc">
+              <span class="ar-text">عقد استشارات مستمر لفترة زمنية محددة مع جلسات أسبوعية مباشرة ومطولة لمتابعة جميع العمليات واقتراح التحسينات وحضور الاجتماعات مع الموردين وتنظيم العمل.</span>
+              <span class="en-text">An ongoing consulting contract for a defined period with extended weekly direct sessions to monitor all operations propose improvements attend supplier meetings and organize workflow.</span>
+            </div>
+            <div class="srv-card-meta">
+              <span class="badge badge-gold">⏱ <span class="ar-text">6 أشهر</span><span class="en-text">6 Months</span></span>
+              <span class="badge badge-dark">💵 $10,000 – $120,000</span>
+            </div>
+          </div>
+
+          <div class="srv-card">
+            <div class="srv-card-name"><span class="ar-text">استشارات المنتجات</span><span class="en-text">Product Consulting</span></div>
+            <div class="srv-card-desc">
+              <span class="ar-text">تطوير مجموعات المنتجات المتوفرة والجديدة بناء على دراسات تنبؤية موسعة للمنطقة وتوجيه الإنتاج ومتابعته.</span>
+              <span class="en-text">Developing existing and new product collections based on extensive predictive regional studies with ongoing production guidance and monitoring.</span>
+            </div>
+            <div class="srv-card-meta">
+              <span class="badge badge-gold">⏱ <span class="ar-text">3 أشهر</span><span class="en-text">3 Months</span></span>
+              <span class="badge badge-dark">💵 $10,000 – $50,000</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cons-cta fade-in">
+        <h3 data-i18n="cons_cta_title">Ready to Book a <span>Consultation</span>?</h3>
+        <p data-i18n="cons_cta_desc">Reach out today — we'll respond within 24 hours to schedule a private session tailored to your needs.</p>
+        <div class="cons-cta-actions">
+          <a href="contact.html?service=Consulting%20Services#contact-section" class="cons-btn cons-btn-gold" data-i18n="cta_book"
+             data-modal-type="consultation">Book a Consultation</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="logo.svg?v=3" alt="Auj Trust" class="footer-logo" loading="lazy" decoding="async" />
+          <p data-i18n="footer_about_text">Master jeweler, certified gemologist, and trusted consultant for discerning collectors worldwide.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/huthaifa_alqeisi" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tooltip="@huthaifa_alqeisi"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100049209583026" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-tooltip="Auj Trust"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/huthaifa-alqeisi-07634327" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="Auj Trust"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <a href="index.html"                data-i18n="nav_home">Home</a>
+          <a href="jewelry-elite-circle.html" data-i18n="nav_circle">Elite Circle</a>
+          <a href="services.html"             data-i18n="nav_services">Services</a>
+          <a href="consultations.html"        data-i18n="nav_consultations">Consultations</a>
+          <a href="masterclass.html"          data-i18n="nav_masterclass">Masterclass</a>
+          <a href="contact.html"              data-i18n="nav_contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_cons_title">Consultations</h4>
+          <a href="consultations.html" data-i18n="footer_cons1">General Consultation</a>
+          <a href="consultations.html" data-i18n="footer_cons2">Comprehensive Development</a>
+          <a href="consultations.html" data-i18n="footer_cons3">Product Consulting</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_connect">Connect</h4>
+          <p>Aujtrust@gmail.com</p>
+          <p dir="ltr"><i class="fa-solid fa-phone" style="color:var(--gold);margin-inline-end:6px;"></i>+971 50 403 5557</p>
+          <p dir="ltr"><i class="fa-solid fa-phone" style="color:var(--gold);margin-inline-end:6px;"></i>+962 79 803 0425</p>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <a href="legal.html#privacy-policy"    data-i18n="legal_toc_privacy">Privacy Policy</a>
+        <a href="legal.html#delivery-policy"   data-i18n="legal_toc_delivery">Delivery Policy</a>
+        <a href="legal.html#terms-conditions"  data-i18n="legal_toc_terms">Terms &amp; Conditions</a>
+        <a href="legal.html#refund-policy"     data-i18n="legal_toc_refund">Refund &amp; Cancellation Policy</a>
+      </div>
+      <div class="footer-payments">
+        <span class="footer-payments-label" data-i18n="footer_payments">Secure Payment Methods</span>
+        <div class="footer-payments-icons">
+          <img src="images/visa.svg" alt="Visa" class="payment-icon" loading="lazy" decoding="async" width="58" height="38" />
+          <img src="images/mastercard.svg" alt="Mastercard" class="payment-icon" loading="lazy" decoding="async" width="58" height="38" />
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer_rights">© 2026 Auj Trust. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Jewelry Consultations",
+        "serviceType": "Luxury Jewelry Consulting",
+        "url": "https://www.aujtrust.com/consultations.html",
+        "description": "Diagnostic, comprehensive development, and product consulting for luxury jewelry brands.",
+        "provider": {
+          "@type": "Person",
+          "name": "Auj Trust",
+          "url": "https://www.aujtrust.com/"
+        },
+        "areaServed": "Worldwide"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aujtrust.com/index.html" },
+          { "@type": "ListItem", "position": 2, "name": "Consultations", "item": "https://www.aujtrust.com/consultations.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="script.js?v=2"></script>
+  <script src="modal-form.js"></script>
+
+  <!-- Inject "Request Consultation" CTA into each card -->
+  <script>
+    (function injectConsCTAs() {
+      const isAr = () => (localStorage.getItem('lang') || document.documentElement.lang || 'en') === 'ar';
+
+      function buildBtn(card) {
+        if (card.querySelector('.srv-cta-btn')) return;
+        const nameEl = card.querySelector('.srv-card-name');
+        if (!nameEl) return;
+
+        const btn = document.createElement('a');
+        btn.className = 'srv-cta-btn';
+        btn.style.cssText = [
+          'display:inline-block',
+          'margin-top:14px',
+          'padding:8px 20px',
+          'font-size:0.82rem',
+          'letter-spacing:1.5px',
+          'text-transform:uppercase',
+          'border:1px solid var(--gold)',
+          'color:var(--gold)',
+          'cursor:pointer',
+          'transition:background 0.25s,color 0.25s',
+          'text-decoration:none'
+        ].join(';');
+
+        btn.addEventListener('mouseenter', () => {
+          btn.style.background = 'var(--gold)';
+          btn.style.color      = '#0b0b0b';
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.background = '';
+          btn.style.color      = 'var(--gold)';
+        });
+
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const ar  = isAr();
+          const txt = nameEl.querySelector(ar ? '.ar-text' : '.en-text')?.textContent.trim()
+                    || nameEl.textContent.trim();
+          if (typeof window.openRequestModal === 'function') {
+            window.openRequestModal('consultation', txt);
+          } else {
+            window.location.href = 'contact.html?service=' + encodeURIComponent(txt) + '#contact-section';
+          }
+        });
+
+        function updateLabel() {
+          btn.textContent = isAr() ? 'طلب استشارة' : 'Request Consultation';
+        }
+        updateLabel();
+
+        document.getElementById('langToggle')?.addEventListener('click', () => {
+          setTimeout(updateLabel, 50);
+        });
+
+        card.querySelector('.srv-card-meta')?.after(btn) || card.appendChild(btn);
+      }
+
+      document.querySelectorAll('.srv-card').forEach(buildBtn);
+    })();
+  </script>
+</body>
+</html>

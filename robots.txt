@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /services_raw.txt
+
+Sitemap: https://www.huthaifaalqeisi.com/sitemap.xml
